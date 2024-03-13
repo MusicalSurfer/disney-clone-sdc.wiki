@@ -24,6 +24,25 @@ Some load balancers can cahce resources to reduce the load on back-end servers. 
 
 ### Redis
 
+#### What is Redis?
+
+Redis stands for Remote Dictionary Server, and is used as a database, cache, and message broker. 
+
+##### Redis Key Features:
+* In-memory storage: Redis stores data in memory, which makes it extremely fast. It can also persist data to disk for durability.
+
+* Key-Value Store: At its core, Redis is a key-value store. It allows you to store data associated with a key, and later retrieve the data using that key.
+
+* Support for various data types: Unlike many other key-value stores, Redis supports a wide variety of data types, including lists, sets, sorted sets, and more. This makes it versatile for a wide range of use cases.
+
+* Pub/Sub capabilities: Redis has built-in support for Pub/Sub. This makes it useful as a message broker in a microservices architecture.
+
+* Built-in replication: Redis has master-slave replication capabilities. This allows you to have multiple copies of your data for high availability and fault tolerance.
+
+* Used for caching: Because of its high performance and support for data expiration, Redis is often used as a caching layer in applications to speed up read operations and reduce load on databases.
+
+* Atomic operations: Redis operations are atomic, which ensures that if two clients concurrently access Redis, they will not affect each other.
+
 #### Set up Redis in Docker
 
 * Open terminal and pull the Redis image from Docker hub
