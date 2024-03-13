@@ -2,9 +2,54 @@
 
 ## Back-end System Optimization Research
 
+### Vertical vs Horizontal scaling
+
+Vertical scaling is adding more power to your existing server. This can be adding RAM, storage, CPUs, or network bandwidth. 
+Pros include:
+- easier to upgrade existing hardware
+- Cost effective in the short term
+- Easy maintenance since everything runs on one machine
+
+Cons include:
+- Single point of failure
+- Limited scaling headroom
+- High cost at large scale
+
+Horizontal scaling adds more servers to the infrastructure and distributing work across them. Cloud services have simplified this approach immensely.
+Pros include:
+- High availability
+- Predictable growth headroom
+- Improved performance
+- Lower cost over time
+
+Cons include:
+- Complex to implement
+- Higher upfront cost due to significant development effort
+
+### Reverse Proxy vs API Gateway vs Load Balancer
+
+While these components are independent from each other, they are often used together to harden web scale applications. 
+
+#### Reverse Proxy
+
+A reverse proxy acts as a intermediary between client requests and one or more servers. It forwards client requests to the appropriate server and returns the server's response to the client. Reverse proxies provide increased security by hiding the identity of the backend servers. They also offer load distribution, SSL termination, compression, and caching. It can still be useful even for a single server offering a public face for the server and managing requests efficiently. 
+
+#### API Gateway
+
+A API gateway is a evolution in managing service oriented architectures. It acts as a single point of entry for a collection of api services. It handles tasks such as routing requests, authentication/authorization, monitoring, and rate limiting. API gateways are especially important in microservices architectures where they provide a unified interface for managing the complexity of multiple services. API gateways ensure secure and efficient communication between clients and services. 
+
+#### Load balancer
+
+A load balancer distributes incoming network requests across group of backend server and ensures high availability and reliability by directing reqwuests only to healthy servers and dynamically add or removing servers as requests fluctuate. They use various algorithms like round robin, least connections, and IP hash to efficiently distribute network load.
+
 ### What is caching?
 
 Caching is a common technique to enhance system performance and reduce response time. Caching plays a crucial role in improving the efficiency of various applications and systems. A typical system architecture involves several layers of caching. On the front-end, web browsers can cache HTTP responses to enable faster retrieval of data. When you request data over HTTP for the first time, and it is returned with a HTTP policy in the HTTP header. If you request the same data again, the browser returns the data from it's cache if available.
+
+Factors to consider when choosing between scaling options:
+- Budget: Vertical scaling is cheaper upfront but horizontal scaling is cheaper in the long run.
+- Workload: If your load is unpredictable, horizontal scaling can scale automatically to your needs.
+- Performance: If your application requires complex sharding or high performance, horizontal scaling can handle this well.
 
 ### Content Delivery Network (CDN)
 
@@ -21,6 +66,16 @@ Even within the database, there are multiple options for caching available. Data
 ### Load Balancers
 
 Some load balancers can cahce resources to reduce the load on back-end servers. When a user requests content from a server behind a load balancer, the load balancer can cache the response and serve it directly to future users who request the same content. This can reduce load and response times. 
+
+### NGINX
+
+#### What is NGINX?
+
+NGINX serves as both a [load balancer]() and a [reverse proxy]().
+
+#### Typical Setup
+
+NGINX can sit in front of backend servers acting as a load balancer by distributing incoming requests to the backend servers based on configured rules. It can also serve as a reverse proxy by caching responses, managing SSL termination, and providing additional security features.
 
 ### Redis
 
