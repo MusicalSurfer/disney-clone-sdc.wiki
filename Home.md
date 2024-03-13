@@ -26,6 +26,11 @@ Cons include:
 - Complex to implement
 - Higher upfront cost due to significant development effort
 
+Factors to consider when choosing between scaling options:
+- Budget: Vertical scaling is cheaper upfront but horizontal scaling is cheaper in the long run.
+- Workload: If your load is unpredictable, horizontal scaling can scale automatically to your needs.
+- Performance: If your application requires complex sharding or high performance, horizontal scaling can handle this well.
+
 ### Reverse Proxy vs API Gateway vs Load Balancer
 
 While these components are independent from each other, they are often used together to harden web scale applications. 
@@ -51,11 +56,6 @@ A load balancer distributes incoming network requests across group of backend se
 #### What is caching?
 
 Caching is a common technique to enhance system performance and reduce response time. Caching plays a crucial role in improving the efficiency of various applications and systems. A typical system architecture involves several layers of caching. On the front-end, web browsers can cache HTTP responses to enable faster retrieval of data. When you request data over HTTP for the first time, and it is returned with a HTTP policy in the HTTP header. If you request the same data again, the browser returns the data from it's cache if available.
-
-Factors to consider when choosing between scaling options:
-- Budget: Vertical scaling is cheaper upfront but horizontal scaling is cheaper in the long run.
-- Workload: If your load is unpredictable, horizontal scaling can scale automatically to your needs.
-- Performance: If your application requires complex sharding or high performance, horizontal scaling can handle this well.
 
 #### Different types of caches
 
