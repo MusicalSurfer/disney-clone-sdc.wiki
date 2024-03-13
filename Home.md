@@ -61,6 +61,8 @@ Redis stands for Remote Dictionary Server, and is used as a database, cache, and
 
 * flushdb: Deletes all keys on the Redis server
 
+* TTL "namegoeshere": Displays the time to live a key has.
+
 #### Set up Redis in Docker
 
 * Open terminal and pull the Redis image from Docker hub
@@ -73,7 +75,7 @@ docker run --name my-redis -d -p 6379:6379 redis
 ```
 This starts a new container named my-redis, runs it in the background (-d), maps it to port 6379 in the container and your host machine (6379 is default for redis).
 
-* You can optionally start another container to interact with the Redis CLI
+* You can optionally start another container to interact with the Redis CLI and is removed after exiting
 ```bash
 docker run -it --network host --rm redis redis-cli -h localhost
 ```
@@ -82,7 +84,7 @@ docker run -it --network host --rm redis redis-cli -h localhost
 docker stop my-redis
 ```
 
-#### Creating api caching example
+#### Creating api caching example [video tutorial](https://www.youtube.com/watch?v=ztLsihiCHic)
 
 * Create a new folder
 ```bash
