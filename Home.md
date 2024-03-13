@@ -76,6 +76,16 @@ Upon a cache miss, each request attempts to acquire a lock for that cache key be
 - 2: The request can immediately return a "Not found" response and let the client handle the situation with a backoff retry. 
 - 3: The system can retain a "stale" version of the cached item to be used temporarily while the new value is recomputed. 
 
+Locking requires a additional write operation for the lock itself, and implementing lock acquisition correctly can be challenging. 
+
+[More info on Locking](https://www.geeksforgeeks.org/cache-locks-to-overcome-cache-stampede-problem/)
+
+####### Offloading recomputation to external process
+
+This can be done either proactively for when the cached data is about to expire, or retroactively when a cache miss occurs.
+
+![Screenshot 2024-03-13 at 16 51 56 (2)](https://github.com/MusicalSurfer/disney-clone-sdc/assets/121247975/1dfff60b-fc83-4fd0-8355-22f0a7b0ba61)
+
 ### Content Delivery Network (CDN)
 
 Content Delivery Network (CDNs) are widely used to improve the delivery of static content (images, videos, and other web assets). When a user requests data from the CDN, the CDN looks for requested content in the cache. If the content is not already in the cache, the CDN fetches it from the origin server and caches it on the edge servers. When another user requests the same content, the CDN can deliver the content directly from it's cache.
@@ -88,7 +98,7 @@ Some load balancers can cahce resources to reduce the load on back-end servers. 
 
 #### What is NGINX?
 
-NGINX serves as both a [load balancer](https://github.com/MusicalSurfer/disney-clone-sdc/wiki#load-balancer) and a [reverse proxy]().
+NGINX serves as both a [load balancer](https://github.com/MusicalSurfer/disney-clone-sdc/wiki#load-balancer) and a [reverse proxy](https://github.com/MusicalSurfer/disney-clone-sdc/wiki#reverse-proxy).
 
 #### Typical Setup
 
