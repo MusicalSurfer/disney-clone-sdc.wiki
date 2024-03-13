@@ -88,7 +88,7 @@ Some load balancers can cahce resources to reduce the load on back-end servers. 
 
 #### What is NGINX?
 
-NGINX serves as both a [load balancer]() and a [reverse proxy]().
+NGINX serves as both a [load balancer](https://github.com/MusicalSurfer/disney-clone-sdc/wiki#load-balancer) and a [reverse proxy]().
 
 #### Typical Setup
 
