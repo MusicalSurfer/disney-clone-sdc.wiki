@@ -6,7 +6,7 @@
 
 Vertical scaling is adding more power to your existing server. This can be adding RAM, storage, CPUs, or network bandwidth. 
 Pros include:
-- easier to upgrade existing hardware
+- Easier to upgrade existing hardware
 - Cost effective in the short term
 - Easy maintenance since everything runs on one machine
 
