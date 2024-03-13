@@ -38,10 +38,38 @@ npm install axios ioredis
 ```
 
 Axios allows you to make HTTP requests to a URL and ioredis is a client for JS
+See [Set up Redis in Docker]() for running a redis container in docker (required).
 
 * Create a JS file to work in
 ```bash
 touch api.js
+```
+* Import axios, dotenv, and ioredis
+```JavaScript
+import axios from 'axios';
+import dotenv from 'dotenv';
+import Redis from 'ioredis';
+```
+
+### Set up Redis in Docker
+
+* Open terminal and pull the Redis image from Docker hub
+```bash
+docker pull redis
+```
+* Run the container
+```bash
+docker run --name my-redis -d -p 6379:6379 redis
+```
+This starts a new container named my-redis, runs it in the background (-d), maps it to port 6379 in the container and your host machine (6379 is default for redis).
+
+* You can optionally start another container to interact with the Redis CLI
+```bash
+docker run -it --network host --rm redis redis-cli -h localhost
+```
+* To stop the redis container, you can use
+```bash
+docker stop my-redis
 ```
 
 ### Load Balancers
