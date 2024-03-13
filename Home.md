@@ -65,7 +65,7 @@ npm install axios ioredis
 ```
 
 Axios allows you to make HTTP requests to a URL and ioredis is a client for JS
-See [Set up Redis in Docker]() for running a redis container in docker (required).
+See [Set up Redis in Docker](https://github.com/MusicalSurfer/disney-clone-sdc/wiki#set-up-redis-in-docker) for running a redis container in docker (required).
 
 * Create a JS file to work in
 ```bash
