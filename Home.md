@@ -43,6 +43,18 @@ Redis stands for Remote Dictionary Server, and is used as a database, cache, and
 
 * Atomic operations: Redis operations are atomic, which ensures that if two clients concurrently access Redis, they will not affect each other.
 
+##### Why Redis is used for caching
+
+* Speed: Redis is an in-memory data store, meaning it stores data in the RAM, which makes data access extremely fast. This is ideal for a cache, where the primary goal is to serve data as quickly as possible.
+
+* Persistence: Redis has options for persisting data to disk. While this is not typically used in a caching scenario, it can be useful in certain cases where you want the cache to survive server restarts.
+
+* Eviction policies: Redis supports various eviction policies. When the memory is full, Redis can automatically remove less important data to make room for new data.
+
+* TTL (Time To Live): Redis allows setting a TTL on keys, after which the key will be automatically deleted. This is a common requirement in caching scenarios, where you want to cache data for a certain period of time.
+
+* Scalability: Redis can be easily scaled to support high throughput and large datasets.
+
 #### Set up Redis in Docker
 
 * Open terminal and pull the Redis image from Docker hub
