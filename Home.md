@@ -34,9 +34,13 @@ While these components are independent from each other, they are often used toge
 
 A reverse proxy acts as a intermediary between client requests and one or more servers. It forwards client requests to the appropriate server and returns the server's response to the client. Reverse proxies provide increased security by hiding the identity of the backend servers. They also offer load distribution, SSL termination, compression, and caching. It can still be useful even for a single server offering a public face for the server and managing requests efficiently. 
 
+![Screenshot 2024-03-13 at 16 10 28 (2)](https://github.com/MusicalSurfer/disney-clone-sdc/assets/121247975/550588e3-53e1-4299-8a1d-2b93695497c7)
+
 #### API Gateway
 
 A API gateway is a evolution in managing service oriented architectures. It acts as a single point of entry for a collection of api services. It handles tasks such as routing requests, authentication/authorization, monitoring, and rate limiting. API gateways are especially important in microservices architectures where they provide a unified interface for managing the complexity of multiple services. API gateways ensure secure and efficient communication between clients and services. 
+
+![Screenshot 2024-03-13 at 16 10 46 (2)](https://github.com/MusicalSurfer/disney-clone-sdc/assets/121247975/f034d375-d591-4bb2-9a59-1083b6eab8ed)
 
 #### Load balancer
 
@@ -61,15 +65,15 @@ Full-text search engines like [Elastic Search](https://www.elastic.co/) can inde
 
 Even within the database, there are multiple options for caching available. Data is typically written in a write-ahead log (WAL) before being indexed in a B-tree. The buffer pool is a memory area used to cache query results, while materialized views can precompute query results for faster performance. The transaction log records all transactions and updates to the database, while the replication log tracks the replication state in a database cluster. 
 
-#### Caching Pitfalls [Video](https://www.youtube.com/watch?v=wh98s0XhMmQ)
+### Caching Pitfalls [Video](https://www.youtube.com/watch?v=wh98s0XhMmQ)
 
-##### Cache Stampede
+#### Cache Stampede
 
 Cache stampede happens when cached data expires under extreme load and multiple threads across the web cluster may try refreshing the expired data at the same time. This flood of requests could overwhelm the database, causing system failure, and preventing the data from being re-cached.
 
-###### Solution Strategies
+##### Solutions
 
-####### Locking
+###### Locking
 
 Upon a cache miss, each request attempts to acquire a lock for that cache key before recomputing the expired page. if the lock is not acquired, the request can do one of three options: 
 - 1: Wait until the value is recomputed by another thread. 
@@ -80,11 +84,54 @@ Locking requires a additional write operation for the lock itself, and implement
 
 [More info on Locking](https://www.geeksforgeeks.org/cache-locks-to-overcome-cache-stampede-problem/)
 
-####### Offloading recomputation to external process
+###### Offloading recomputation to external process
 
-This can be done either proactively for when the cached data is about to expire, or retroactively when a cache miss occurs.
+This can be done either proactively for when the cached data is about to expire, or retroactively when a cache miss occurs. This approach adds another moving part to the architecture that requires careful ongoing maintenance and monitoring.
 
 ![Screenshot 2024-03-13 at 16 51 56 (2)](https://github.com/MusicalSurfer/disney-clone-sdc/assets/121247975/1dfff60b-fc83-4fd0-8355-22f0a7b0ba61)
+
+###### Probabilistic early expiration
+
+In this strategy, each request has a small chance of proactively triggering recomputation of the cache value before it's actual expiration. The likelihood increases as it gets closer to the expiration time of the cached data. This early refreshing mitigates the impact of the stampede since fewer processes will expire.
+
+#### Cache Penetration
+
+Cache penetration happens when a request is made to data that doesn't exist in the cache or database. This results in unnecessary load, as the system tries to retrieve non-existent data. This can bring down the system if the request volume is high.
+
+##### Solutions
+
+###### Placeholder values
+
+To mitigate cache penetration, you can implement placeholder values for non-existent keys. Follow-up requests for the same missing data hit the placeholders in the cahce instead of pointlessly hitting the db again.
+
+###### Set appropriate TTL values
+
+This requires careful tuning to avoid significant cache resource consumption. This is especially true for systems with many lookups of non-existent keys.
+
+###### Bloom filter
+
+Bloom filters are space efficient probabilistic data structure for quickly checking if elements are in a set before querying a database.
+When new records are added to storage, they are added to the bloom filter. Before checking records, the application checks the bloom filter first. If it is absent, a null is returned immediately. [Video about Bloom Filters](https://www.youtube.com/watch?v=V3pzxngeLqw)
+
+![Screenshot 2024-03-13 at 17 06 59 (2)](https://github.com/MusicalSurfer/disney-clone-sdc/assets/121247975/ccb4d445-517b-4d51-841d-0e8295a9a996)
+
+#### Cache Crash
+
+When a entire cache system goes down, every single request hits the db. This sudden spike of traffic and can easily overwhelm the system.
+
+##### Solutions
+
+###### Circuit Breaker
+
+Temporarily blocks incoming requests when a system is clearly overloaded.
+
+###### Deploy Cache Cluster
+
+Deploy highly available cache cluster with redundancy. If parts of the cache goes down, other remain operational. The goal is to reduce severity of full crashes. 
+
+###### Cashe Prewarming
+
+Critical after a cold start of the cache, essential data is proactively populated in the cold cache before it is put into service.
 
 ### Content Delivery Network (CDN)
 
