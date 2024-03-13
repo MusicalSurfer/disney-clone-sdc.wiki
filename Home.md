@@ -55,6 +55,12 @@ Redis stands for Remote Dictionary Server, and is used as a database, cache, and
 
 * Scalability: Redis can be easily scaled to support high throughput and large datasets.
 
+#### Helpful Redis Commands
+
+* keys *: Displays all keys in the Redis server
+
+* flushdb: Deletes all keys on the Redis server
+
 #### Set up Redis in Docker
 
 * Open terminal and pull the Redis image from Docker hub
@@ -107,4 +113,51 @@ touch api.js
 import axios from 'axios';
 import dotenv from 'dotenv';
 import Redis from 'ioredis';
+```
+* Invoke the dotenv config, declare your api key (if applicable), and declare any other variables you need
+```JavaScript
+dotenv.config();
+const apiKey = process.env.WEATHER_API_KEY;
+const city = "Oakland";
+```
+* Connect to your Redis server
+```JavaScript
+const redis = new Redis({
+  'port': 6379,
+  'host': 'localhost'
+})
+```
+* In this example we will be hitting a weather API from [openweathermap.org](https://openweathermap.org/current#name)
+```JavaScript
+const cityEndpoint = (city) => `http://api.openweathermap.org/data/2.5/weather?q=${city}&units=imperial&appid=${process.env.WEATHER_API_KEY}`
+```
+* Create a function that returns the data if it has already been cached, and if not stores the api hit as a result of a cache miss in the cache
+```JavaScript
+const getWeather = async (city) => {
+  // check if we have a cached value of the city weather
+  let cacheEntry = await redis.get(`weather:${city}`)
+
+  // if we have a cache hit
+  if (cacheEntry) {
+    // this is called a cache hit. There are also cache misses
+    cacheEntry = JSON.parse(cacheEntry);
+    // return that entry
+    return { ...cacheEntry, 'source': 'cache' };
+  }
+  // otherwise we get a cache miss, call api for response
+  let apiResponse = await axios.get(cityEndpoint(city));
+  // store api response in cache
+  redis.set(`weather:${city}`, JSON.stringify(apiResponse.data), 'EX', 3600); // 'EX' sets expiration of cached data to number of 
+seconds (3600/1hr)
+  return { ...apiResponse.data, 'source': 'API' };
+}
+```
+* Declare some variables to check how fast the hit takes and invoke the function
+```JavaScript
+const t0 = new Date().getTime();
+let weather = await getWeather(city);
+const t1 = new Date().getTime();
+weather.responseTime = `${t1 - t0}ms`;
+console.log(weather);
+process.exit();
 ```
