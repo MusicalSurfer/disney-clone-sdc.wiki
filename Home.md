@@ -106,9 +106,10 @@ npm install axios ioredis
 Axios allows you to make HTTP requests to a URL and ioredis is a client for JS
 See [Set up Redis in Docker](https://github.com/MusicalSurfer/disney-clone-sdc/wiki#set-up-redis-in-docker) for running a redis container in docker (required).
 
-* Create a JS file to work in
+* Create a JS and .env file to work in
 ```bash
 touch api.js
+touch .env
 ```
 * Import axios, dotenv, and ioredis
 ```JavaScript
@@ -163,6 +164,49 @@ weather.responseTime = `${t1 - t0}ms`;
 console.log(weather);
 process.exit();
 ```
+* Completed code example
+```JavaScript
+import axios from 'axios';
+import dotenv from 'dotenv';
+import Redis from 'ioredis';
+dotenv.config();
+const apiKey = process.env.WEATHER_API_KEY;
+const city = "Oakland";
+
+const redis = new Redis({
+  'port': 6379,
+  'host': 'localhost'
+})
+
+const cityEndpoint = (city) => `http://api.openweathermap.org/data/2.5/weather?q=${city}&units=imperial&appid=${process.env.WEATHER_API_KEY}`
+
+const getWeather = async (city) => {
+  // check if we have a cached value of the city weather
+  let cacheEntry = await redis.get(`weather:${city}`)
+
+  // if we have a cache hit
+  if (cacheEntry) {
+    // this is called a cache hit. There are also cache misses
+    cacheEntry = JSON.parse(cacheEntry);
+    // return that entry
+    return { ...cacheEntry, 'source': 'cache' };
+  }
+  // otherwise we get a cache miss, call api for response
+  let apiResponse = await axios.get(cityEndpoint(city));
+  // store api response in cache
+  redis.set(`weather:${city}`, JSON.stringify(apiResponse.data), 'EX', 3600); 
+// 'EX' sets expiration of cached data to number of seconds (3600/1hr)
+  return { ...apiResponse.data, 'source': 'API' };
+}
+
+const t0 = new Date().getTime();
+let weather = await getWeather(city);
+const t1 = new Date().getTime();
+weather.responseTime = `${t1 - t0}ms`;
+console.log(weather);
+process.exit();
+```
+
 * Now when the program is ran, the first API hit will come back with the source of "API" and the second time will return a source of "cache"
 
 <img width="1280" alt="Screenshot 2024-03-13 at 14 49 23" src="https://github.com/MusicalSurfer/disney-clone-sdc/assets/121247975/19d42857-6007-43c6-858e-2f83b9cd7328">
