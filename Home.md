@@ -149,8 +149,8 @@ const getWeather = async (city) => {
   // otherwise we get a cache miss, call api for response
   let apiResponse = await axios.get(cityEndpoint(city));
   // store api response in cache
-  redis.set(`weather:${city}`, JSON.stringify(apiResponse.data), 'EX', 3600); // 'EX' sets expiration of cached data to number of 
-seconds (3600/1hr)
+  redis.set(`weather:${city}`, JSON.stringify(apiResponse.data), 'EX', 3600); 
+  // 'EX' sets expiration of cached data to number of seconds(3600/1hr)
   return { ...apiResponse.data, 'source': 'API' };
 }
 ```
