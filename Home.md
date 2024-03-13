@@ -1,28 +1,26 @@
 # System Design Research
 
-## Back-end System Optimization Research
-
-### Vertical vs Horizontal scaling
+## Vertical vs Horizontal scaling
 
 Vertical scaling is adding more power to your existing server. This can be adding RAM, storage, CPUs, or network bandwidth. 
-Pros include:
+**Pros include:**
 - Easier to upgrade existing hardware
 - Cost effective in the short term
 - Easy maintenance since everything runs on one machine
 
-Cons include:
+**Cons include:**
 - Single point of failure
 - Limited scaling headroom
 - High cost at large scale
 
 Horizontal scaling adds more servers to the infrastructure and distributing work across them. Cloud services have simplified this approach immensely.
-Pros include:
+**Pros include:**
 - High availability
 - Predictable growth headroom
 - Improved performance
 - Lower cost over time
 
-Cons include:
+**Cons include:**
 - Complex to implement
 - Higher upfront cost due to significant development effort
 
@@ -31,33 +29,33 @@ Factors to consider when choosing between scaling options:
 - Workload: If your load is unpredictable, horizontal scaling can scale automatically to your needs.
 - Performance: If your application requires complex sharding or high performance, horizontal scaling can handle this well.
 
-### Reverse Proxy vs API Gateway vs Load Balancer
+## **Reverse Proxy** vs **API Gateway** vs **Load Balancer**
 
 While these components are independent from each other, they are often used together to harden web scale applications. 
 
-#### Reverse Proxy
+### Reverse Proxy
 
 A reverse proxy acts as a intermediary between client requests and one or more servers. It forwards client requests to the appropriate server and returns the server's response to the client. Reverse proxies provide increased security by hiding the identity of the backend servers. They also offer load distribution, SSL termination, compression, and caching. It can still be useful even for a single server offering a public face for the server and managing requests efficiently. 
 
 ![Screenshot 2024-03-13 at 16 10 28 (2)](https://github.com/MusicalSurfer/disney-clone-sdc/assets/121247975/550588e3-53e1-4299-8a1d-2b93695497c7)
 
-#### API Gateway
+### API Gateway
 
 A API gateway is a evolution in managing service oriented architectures. It acts as a single point of entry for a collection of api services. It handles tasks such as routing requests, authentication/authorization, monitoring, and rate limiting. API gateways are especially important in microservices architectures where they provide a unified interface for managing the complexity of multiple services. API gateways ensure secure and efficient communication between clients and services. 
 
 ![Screenshot 2024-03-13 at 16 10 46 (2)](https://github.com/MusicalSurfer/disney-clone-sdc/assets/121247975/f034d375-d591-4bb2-9a59-1083b6eab8ed)
 
-#### Load balancer
+### Load balancer
 
 A load balancer distributes incoming network requests across group of backend server and ensures high availability and reliability by directing reqwuests only to healthy servers and dynamically add or removing servers as requests fluctuate. They use various algorithms like round robin, least connections, and IP hash to efficiently distribute network load.
 
-### Caching
+## Caching
 
-#### What is caching?
+### What is caching?
 
 Caching is a common technique to enhance system performance and reduce response time. Caching plays a crucial role in improving the efficiency of various applications and systems. A typical system architecture involves several layers of caching. On the front-end, web browsers can cache HTTP responses to enable faster retrieval of data. When you request data over HTTP for the first time, and it is returned with a HTTP policy in the HTTP header. If you request the same data again, the browser returns the data from it's cache if available.
 
-#### Different types of caches
+### Different types of caches
 
 Distributed caches such as [Redis](https://redis.com/), can store key-value pairs in memory, providing high read/write performance compared to traditional databases. 
 
@@ -65,17 +63,17 @@ Full-text search engines like [Elastic Search](https://www.elastic.co/) can inde
 
 Even within the database, there are multiple options for caching available. Data is typically written in a write-ahead log (WAL) before being indexed in a B-tree. The buffer pool is a memory area used to cache query results, while materialized views can precompute query results for faster performance. The transaction log records all transactions and updates to the database, while the replication log tracks the replication state in a database cluster. 
 
-### Caching Pitfalls
+## Caching Pitfalls
 
 [Video](https://www.youtube.com/watch?v=wh98s0XhMmQ)
 
-#### Cache Stampede
+### Cache Stampede
 
 Cache stampede happens when cached data expires under extreme load and multiple threads across the web cluster may try refreshing the expired data at the same time. This flood of requests could overwhelm the database, causing system failure, and preventing the data from being re-cached.
 
-##### Solutions
+#### Solutions
 
-###### Locking
+##### Locking
 
 Upon a cache miss, each request attempts to acquire a lock for that cache key before recomputing the expired page. if the lock is not acquired, the request can do one of three options: 
 - 1: Wait until the value is recomputed by another thread. 
@@ -86,80 +84,76 @@ Locking requires a additional write operation for the lock itself, and implement
 
 [More info on Locking](https://www.geeksforgeeks.org/cache-locks-to-overcome-cache-stampede-problem/)
 
-###### Offloading recomputation to external process
+##### Offloading recomputation to external process
 
 This can be done either proactively for when the cached data is about to expire, or retroactively when a cache miss occurs. This approach adds another moving part to the architecture that requires careful ongoing maintenance and monitoring.
 
 ![Screenshot 2024-03-13 at 16 51 56 (2)](https://github.com/MusicalSurfer/disney-clone-sdc/assets/121247975/1dfff60b-fc83-4fd0-8355-22f0a7b0ba61)
 
-###### Probabilistic early expiration
+##### Probabilistic early expiration
 
 In this strategy, each request has a small chance of proactively triggering recomputation of the cache value before it's actual expiration. The likelihood increases as it gets closer to the expiration time of the cached data. This early refreshing mitigates the impact of the stampede since fewer processes will expire.
 
-#### Cache Penetration
+### Cache Penetration
 
 Cache penetration happens when a request is made to data that doesn't exist in the cache or database. This results in unnecessary load, as the system tries to retrieve non-existent data. This can bring down the system if the request volume is high.
 
-##### Solutions
+#### Solutions
 
-###### Placeholder values
+##### Placeholder values
 
 To mitigate cache penetration, you can implement placeholder values for non-existent keys. Follow-up requests for the same missing data hit the placeholders in the cahce instead of pointlessly hitting the db again.
 
-###### Set appropriate TTL values
+##### Set appropriate TTL values
 
 This requires careful tuning to avoid significant cache resource consumption. This is especially true for systems with many lookups of non-existent keys.
 
-###### Bloom filter
+##### Bloom filter
 
 Bloom filters are space efficient probabilistic data structure for quickly checking if elements are in a set before querying a database.
 When new records are added to storage, they are added to the bloom filter. Before checking records, the application checks the bloom filter first. If it is absent, a null is returned immediately. [Video about Bloom Filters](https://www.youtube.com/watch?v=V3pzxngeLqw)
 
 ![Screenshot 2024-03-13 at 17 06 59 (2)](https://github.com/MusicalSurfer/disney-clone-sdc/assets/121247975/ccb4d445-517b-4d51-841d-0e8295a9a996)
 
-#### Cache Crash
+### Cache Crash
 
 When a entire cache system goes down, every single request hits the db. This sudden spike of traffic and can easily overwhelm the system.
 
-##### Solutions
+#### Solutions
 
-###### Circuit Breaker
+##### Circuit Breaker
 
 Temporarily blocks incoming requests when a system is clearly overloaded.
 
-###### Deploy Cache Cluster
+##### Deploy Cache Cluster
 
 Deploy highly available cache cluster with redundancy. If parts of the cache goes down, other remain operational. The goal is to reduce severity of full crashes. 
 
-###### Cashe Prewarming
+##### Cashe Prewarming
 
 Critical after a cold start of the cache, essential data is proactively populated in the cold cache before it is put into service.
 
-### Content Delivery Network (CDN)
+## Content Delivery Network (CDN)
 
 Content Delivery Network (CDNs) are widely used to improve the delivery of static content (images, videos, and other web assets). When a user requests data from the CDN, the CDN looks for requested content in the cache. If the content is not already in the cache, the CDN fetches it from the origin server and caches it on the edge servers. When another user requests the same content, the CDN can deliver the content directly from it's cache.
 
-### Load Balancers
+## NGINX
 
-Some load balancers can cahce resources to reduce the load on back-end servers. When a user requests content from a server behind a load balancer, the load balancer can cache the response and serve it directly to future users who request the same content. This can reduce load and response times. 
-
-### NGINX
-
-#### What is NGINX?
+### What is NGINX?
 
 NGINX serves as both a [load balancer](https://github.com/MusicalSurfer/disney-clone-sdc/wiki#load-balancer) and a [reverse proxy](https://github.com/MusicalSurfer/disney-clone-sdc/wiki#reverse-proxy).
 
-#### Typical Setup
+### Typical Setup
 
 NGINX can sit in front of backend servers acting as a load balancer by distributing incoming requests to the backend servers based on configured rules. It can also serve as a reverse proxy by caching responses, managing SSL termination, and providing additional security features.
 
-### Redis
+## Redis
 
-#### What is Redis?
+### What is Redis?
 
 Redis stands for Remote Dictionary Server, and is used as a database, cache, and message broker. 
 
-#### Redis Key Features:
+### Redis Key Features:
 * In-memory storage: Redis stores data in memory, which makes it extremely fast. It can also persist data to disk for durability.
 
 * Key-Value Store: At its core, Redis is a key-value store. It allows you to store data associated with a key, and later retrieve the data using that key.
@@ -174,7 +168,7 @@ Redis stands for Remote Dictionary Server, and is used as a database, cache, and
 
 * Atomic operations: Redis operations are atomic, which ensures that if two clients concurrently access Redis, they will not affect each other.
 
-#### Why Redis is used for caching
+### Why Redis is used for caching
 
 * Speed: Redis is an in-memory data store, meaning it stores data in the RAM, which makes data access extremely fast. This is ideal for a cache, where the primary goal is to serve data as quickly as possible.
 
@@ -186,7 +180,7 @@ Redis stands for Remote Dictionary Server, and is used as a database, cache, and
 
 * Scalability: Redis can be easily scaled to support high throughput and large datasets.
 
-#### Helpful Redis Commands
+### Helpful Redis Commands
 
 * keys *: Displays all keys in the Redis server
 
@@ -194,7 +188,7 @@ Redis stands for Remote Dictionary Server, and is used as a database, cache, and
 
 * TTL "namegoeshere": Displays the time to live a key has.
 
-#### Set up Redis in Docker
+### Set up Redis in Docker
 
 * Open terminal and pull the Redis image from Docker hub
 ```bash
@@ -215,7 +209,7 @@ docker run -it --network host --rm redis redis-cli -h localhost
 docker stop my-redis
 ```
 
-#### Creating api caching example: [Video tutorial](https://www.youtube.com/watch?v=ztLsihiCHic)
+### Creating api caching example: [Video tutorial](https://www.youtube.com/watch?v=ztLsihiCHic)
 
 * Create a new folder
 ```bash
