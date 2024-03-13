@@ -137,7 +137,7 @@ Critical after a cold start of the cache, essential data is proactively populate
 
 Content Delivery Network (CDNs) are widely used to improve the delivery of static content (images, videos, and other web assets). When a user requests data from the CDN, the CDN looks for requested content in the cache. If the content is not already in the cache, the CDN fetches it from the origin server and caches it on the edge servers. When another user requests the same content, the CDN can deliver the content directly from it's cache.
 
-## NGINX
+## [NGINX](https://www.nginx.com/)
 
 ### What is NGINX?
 
