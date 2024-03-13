@@ -65,7 +65,9 @@ Full-text search engines like [Elastic Search](https://www.elastic.co/) can inde
 
 Even within the database, there are multiple options for caching available. Data is typically written in a write-ahead log (WAL) before being indexed in a B-tree. The buffer pool is a memory area used to cache query results, while materialized views can precompute query results for faster performance. The transaction log records all transactions and updates to the database, while the replication log tracks the replication state in a database cluster. 
 
-### Caching Pitfalls [Video](https://www.youtube.com/watch?v=wh98s0XhMmQ)
+### Caching Pitfalls
+
+[Video](https://www.youtube.com/watch?v=wh98s0XhMmQ)
 
 #### Cache Stampede
 
