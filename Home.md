@@ -28,7 +28,7 @@ Some load balancers can cahce resources to reduce the load on back-end servers. 
 
 Redis stands for Remote Dictionary Server, and is used as a database, cache, and message broker. 
 
-##### Redis Key Features:
+#### Redis Key Features:
 * In-memory storage: Redis stores data in memory, which makes it extremely fast. It can also persist data to disk for durability.
 
 * Key-Value Store: At its core, Redis is a key-value store. It allows you to store data associated with a key, and later retrieve the data using that key.
@@ -43,7 +43,7 @@ Redis stands for Remote Dictionary Server, and is used as a database, cache, and
 
 * Atomic operations: Redis operations are atomic, which ensures that if two clients concurrently access Redis, they will not affect each other.
 
-##### Why Redis is used for caching
+#### Why Redis is used for caching
 
 * Speed: Redis is an in-memory data store, meaning it stores data in the RAM, which makes data access extremely fast. This is ideal for a cache, where the primary goal is to serve data as quickly as possible.
 
