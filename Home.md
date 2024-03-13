@@ -84,7 +84,7 @@ docker run -it --network host --rm redis redis-cli -h localhost
 docker stop my-redis
 ```
 
-#### Creating api caching example [video tutorial](https://www.youtube.com/watch?v=ztLsihiCHic)
+#### Creating api caching example: [Video tutorial](https://www.youtube.com/watch?v=ztLsihiCHic)
 
 * Create a new folder
 ```bash
@@ -163,3 +163,8 @@ weather.responseTime = `${t1 - t0}ms`;
 console.log(weather);
 process.exit();
 ```
+* Now when the program is ran, the first API hit will come back with the source of "API" and the second time will return a source of "cache"
+
+<img width="1280" alt="Screenshot 2024-03-13 at 14 49 23" src="https://github.com/MusicalSurfer/disney-clone-sdc/assets/121247975/19d42857-6007-43c6-858e-2f83b9cd7328">
+
+<img width="1280" alt="Screenshot 2024-03-13 at 14 49 48" src="https://github.com/MusicalSurfer/disney-clone-sdc/assets/121247975/1e400145-2b1f-4e61-ba7b-78be0bfefbef">
