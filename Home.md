@@ -49,6 +49,10 @@ A API gateway is a evolution in managing service oriented architectures. It acts
 
 A load balancer distributes incoming network requests across group of backend server and ensures high availability and reliability by directing requests only to healthy servers and dynamically add or removing servers as requests fluctuate. They use various algorithms like round robin, least connections, and IP hash to efficiently distribute network load.
 
+#### How to get started with load balancing
+
+The easiest way to get started with load balancing is to take advantage of a cloud service provider like AWS, google cloud, and Azure. They offer this functionality very easily with just a couple of clicks.
+
 #### Round Robin Algorithm
 
 Round robin algorithm is when the load balancer receives a request, the lb will cycle between available servers one after another to split the load.
