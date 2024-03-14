@@ -49,6 +49,24 @@ A API gateway is a evolution in managing service oriented architectures. It acts
 
 A load balancer distributes incoming network requests across group of backend server and ensures high availability and reliability by directing reqwuests only to healthy servers and dynamically add or removing servers as requests fluctuate. They use various algorithms like round robin, least connections, and IP hash to efficiently distribute network load.
 
+## Database Sharding
+
+Database Sharding is when you scale a database horizontally by adding more databases that their own sections overall available data. This approach was once attempted by adding replicas of the database to clone more instances of the database. There was one master node that the leader of the other read replicas. The master node is responsible for receiving all write requests. Eventual consistency becomes a problem with this when the master node propagated data from a write request to the read replicas. This means the the read replicas will have stale data while that asynchronous action occurs. 
+
+A solution to this is Sharding. When sharding, you have multiple databases that separate different data to each one. For example, if you have 2 shards, each shard has it's own master node and in this example, customers with the id of 1 and 2 are located on shard 1, and customers with the id of 3 and 4 are on shard 2. When a query comes in, it will be directed to a routing layer that then points to the correct shard where the data is located.
+
+Pros include:
+- Scalability
+- Availability
+- Fault tolerance: If one database is down, then there is still a subset of customers that are still operational. 
+
+Cons include:
+- Complexity: Partition mapping (algorithmic approach or a db that has a main table the stores data locations between shards) as well as the routing layer that interacts with the db on your behalf. Non uniformity of data proves challenging when one shard requires more resources than the other requiring Re-sharding.
+- Complicated queries: Analytical queries become more complicated since the routing layer needs to grab data from each shard, combine it, and return to sender.
+
+
+![Screenshot 2024-03-14 at 12 24 08 (2)](https://github.com/MusicalSurfer/disney-clone-sdc/assets/121247975/d5fde252-d8d9-4ade-9582-c82856ba2ac8)
+
 ## Caching
 
 ### What is caching?
