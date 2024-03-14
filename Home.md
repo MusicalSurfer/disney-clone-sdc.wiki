@@ -45,11 +45,19 @@ A API gateway is a evolution in managing service oriented architectures. It acts
 
 ![Screenshot 2024-03-13 at 16 10 46 (2)](https://github.com/MusicalSurfer/disney-clone-sdc/assets/121247975/f034d375-d591-4bb2-9a59-1083b6eab8ed)
 
-### Load balancer
+### [Load balancer](https://www.youtube.com/watch?v=gMIslJN44P0&list=PL9nWRykSBSFgkCmkYdEfmXHX71m1UybNL)
 
-A load balancer distributes incoming network requests across group of backend server and ensures high availability and reliability by directing reqwuests only to healthy servers and dynamically add or removing servers as requests fluctuate. They use various algorithms like round robin, least connections, and IP hash to efficiently distribute network load.
+A load balancer distributes incoming network requests across group of backend server and ensures high availability and reliability by directing requests only to healthy servers and dynamically add or removing servers as requests fluctuate. They use various algorithms like round robin, least connections, and IP hash to efficiently distribute network load.
 
-## Database Sharding
+#### Round Robin Algorithm
+
+Round robin algorithm is when the load balancer receives a request, the lb will cycle between available servers one after another to split the load.
+
+#### Load Based Algorithms
+
+The load based algorithm diverts traffic based on the current load of available servers. The lb will determine which of the available machines have the least connections and divert traffic or check resource metrics of performance and make the routing decision then.
+
+## [Database Sharding](https://www.youtube.com/watch?v=hdxdhCpgYo8&t=131s)
 
 Database Sharding is when you scale a database horizontally by adding more databases that their own sections overall available data. This approach was once attempted by adding replicas of the database to clone more instances of the database. There was one master node that the leader of the other read replicas. The master node is responsible for receiving all write requests. Eventual consistency becomes a problem with this when the master node propagated data from a write request to the read replicas. This means the the read replicas will have stale data while that asynchronous action occurs. 
 
